@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tameer – Websites that bring you clients</title>
+<meta name="description" content="Tameer designs and builds fast, mobile-ready business websites, landing pages and online stores with React, PHP, Laravel and WordPress.">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="images/logo-icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  // Jis ne abhi sign up nahi kiya, us ko pehle form dikhao
+  try { if (!localStorage.getItem('tameer_access')) document.documentElement.classList.add('locked'); }
+  catch (e) { document.documentElement.classList.add('locked'); }
+</script>
+</head>
+<body>
+
+<!-- Logo ek dafa yahan bana hai, baaki jagah <use> se lagta hai -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 40 40">
+    <path fill="currentColor" d="M2 5h36v9H2z"/>
+    <path fill="#2563EB" d="M15.5 17h9v18h-9z"/>
+    <path fill="currentColor" d="M27.500 26H38v9H27.500z"/>
+  </symbol>
+</svg>
+
+<div id="site">
+<a class="skip" href="#services">Skip to content</a>
+
+<!-- ========== NAVBAR ========== -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Tameer, back to top"><svg aria-hidden="true"><use href="#logo"/></svg>Tameer</a>
+    <nav id="menu" aria-label="Main">
+      <div class="drop" id="drop">
+        <button type="button" id="dropBtn" aria-expanded="false" aria-controls="mega">Services<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <div class="mega" id="mega">
+          <div class="mega-list">
+            <a href="#services" data-service="0"><b>Business websites</b><span>Your services, prices and contact in one place</span></a>
+            <a href="#services" data-service="1"><b>Landing pages</b><span>One page for one offer or campaign</span></a>
+            <a href="#services" data-service="2"><b>E-commerce</b><span>Products, cart, orders and admin panel</span></a>
+            <a href="#services" data-service="3"><b>Redesigns</b><span>Your old site, faster and cleaner</span></a>
+          </div>
+          <a class="mega-side" href="#packages"><b>What would yours cost?</b><span>Pick a package, add extras and see the total.</span><i>Open the price calculator</i></a>
+        </div>
+      </div>
+      <a href="#skills" data-spy="skills">Skills</a>
+      <a href="#work" data-spy="work">Work</a>
+      <a href="#process" data-spy="process">Process</a>
+      <a href="#packages" data-spy="packages">Packages</a>
+      <a class="btn only-mobile" href="#contact">Get a quote</a>
+    </nav>
+    <a class="btn nav-cta" href="#contact">Get a quote</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+<!-- ========== HERO: video + code/website slider ========== -->
+<section class="hero" id="top">
+  <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="images/code-screen.jpg" aria-hidden="true" tabindex="-1">
+    <!-- Pehli video: Mixkit (free license). Agar na chale to doosri apne aap chalti hai -->
+    <source src="https://assets.mixkit.co/videos/41637/41637-720.mp4" type="video/mp4">
+    <source src="video/hero.mp4" type="video/mp4">
+  </video>
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <h1>Fast, <span class="nb">mobile-ready</span> websites that bring you clients</h1>
+      <p>We design and code websites for businesses that want more calls, more orders and more bookings.</p>
+      <div class="row">
+        <a class="btn" href="#packages">See what it costs</a>
+        <a class="btn ghost" href="#work">See our work</a>
+      </div>
+    </div>
+    <div class="cmp-box">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="cmp" id="cmp">
+        <pre class="code" id="heroCode" aria-hidden="true"></pre>
+        <div class="car" role="img" aria-label="Demo car rental website with a yellow vintage car">
+          <div class="car-nav"><b>Safar Cars</b><span>Cars</span><span>Prices</span></div>
+          <strong>Rent a classic for the day</strong>
+          <em>Book now</em>
+        </div>
+        <div class="handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></div>
+        <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="Drag to compare the code with the finished website">
+      </div>
+      <p>Drag to turn code into a website</p>
+    </div>
+  </div>
+  <button class="pause" id="pause" type="button">Pause video</button>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <h2>What we build</h2>
+    <div class="panels" id="panels">
+      <button type="button" class="on" aria-pressed="true">
+        <img src="images/office-team.jpg" alt="" width="1400" height="1050">
+        <span class="p-text"><b>Business websites</b><span>Your services, your prices and an easy way to reach you. Built by hand, or on WordPress if you want to edit it yourself.</span></span>
+      </button>
+      <button type="button" aria-pressed="false">
+        <img src="images/desk-laptop.jpg" alt="" width="1400" height="934">
+        <span class="p-text"><b>Landing pages</b><span>One page with one goal, for an ad campaign, a launch or a single offer.</span></span>
+      </button>
+      <button type="button" aria-pressed="false">
+        <img src="images/products-flatlay.jpg" alt="" width="1400" height="934">
+        <span class="p-text"><b>E-commerce</b><span>An online store with products, cart, orders and an admin panel, on Laravel or WordPress.</span></span>
+      </button>
+      <button type="button" aria-pressed="false">
+        <img src="images/working-top.jpg" alt="" width="1200" height="921">
+        <span class="p-text"><b>Redesigns</b><span>Your old site made faster, cleaner and comfortable to use on a phone.</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SKILLS: button dabane se code badalta hai ========== -->
+<section class="sec soft" id="skills">
+  <div class="wrap skills">
+    <div>
+      <h2>What we code in</h2>
+      <p class="lead">Pick one to see what we use it for.</p>
+      <div class="tech" id="tech"></div>
+    </div>
+    <div class="editor">
+      <div class="ed-bar"><span id="edFile"></span></div>
+      <pre id="edCode" aria-live="off"></pre>
+      <p id="edText" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WORK: apne asli projects milte hi yeh demo badal dein ========== -->
+<section class="sec dark" id="work">
+  <div class="wrap">
+    <div class="work-head">
+      <div><h2>Recent work</h2><p>Demo designs that show what your site could look like.</p></div>
+      <div class="seg" id="device" role="group" aria-label="Preview size">
+        <button type="button" class="on" aria-pressed="true">Desktop</button>
+        <button type="button" aria-pressed="false">Phone</button>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="mock cafe on" role="img" aria-label="Demo café website with a barista photo, menu and prices">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="page">
+          <div class="m-hero" style="background-image:url(images/barista.jpg)">
+            <div class="m-nav"><b>Subah Coffee</b><span>Menu</span><span>Visit</span><span>Order</span></div>
+            <strong>Fresh coffee from seven in the morning</strong>
+          </div>
+          <div class="m-two">
+            <div><img src="images/coffee-cups.jpg" alt=""><b>Coffee</b><span>Eight ways to have it</span></div>
+            <div><img src="images/croissant.jpg" alt=""><b>Bakery</b><span>Baked every morning</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mock shop" role="img" aria-label="Demo clothing store website with product photos">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="page">
+          <div class="m-nav"><b>Rang</b><span>Women</span><span>Bags</span><span>Cart</span></div>
+          <div class="m-shop">
+            <div><img src="images/orange-shirt.jpg" alt=""><b>Cotton tee</b></div>
+            <div><img src="images/sweater.jpg" alt=""><b>Wool sweater</b></div>
+            <div><img src="images/backpack.jpg" alt=""><b>Day backpack</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="mock space" role="img" aria-label="Demo office space rental website">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="page">
+          <div class="m-hero" style="background-image:url(images/interior.jpg)">
+            <div class="m-nav"><b>Daftar Spaces</b><span>Offices</span><span>Book a visit</span></div>
+          </div>
+          <div class="m-split"><strong>Offices ready to move into this month</strong><img src="images/lounge.jpg" alt=""></div>
+        </div>
+      </div>
+    </div>
+    <div class="tabs" id="workTabs">
+      <button type="button" class="on" aria-pressed="true"><b>Café website</b><span>Menu, opening hours and online orders</span></button>
+      <button type="button" aria-pressed="false"><b>Clothing store</b><span>Products, cart and order tracking</span></button>
+      <button type="button" aria-pressed="false"><b>Office rentals</b><span>Listings, filters and visit booking</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROCESS ========== -->
+<section class="sec" id="process">
+  <div class="wrap process">
+    <div class="stick">
+      <h2>How it works in 3 steps</h2>
+      <img src="images/meeting.jpg" alt="Four people planning around a table with laptops" width="1500" height="1001" loading="lazy">
+    </div>
+    <ol id="steps">
+      <li><h3>Discovery</h3><p>You tell us about your business and who you want to reach. We send back a page list, a price and a date.</p></li>
+      <li><h3>Design and build</h3><p>You approve the design first, then we code it. You can follow the progress on a private link.</p></li>
+      <li><h3>Launch</h3><p>We connect your domain, test on real phones and put the site live. Then we show you how to run it.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== PACKAGES: prices script.js ke shuru mein hain ========== -->
+<section class="sec soft" id="packages">
+  <div class="wrap">
+    <h2>Transparent packages</h2>
+    <p class="lead">Choose a package, add what you need and see your starting price.</p>
+    <form class="calc" id="calc">
+      <fieldset class="packs">
+        <legend>Package</legend>
+        <label><input type="radio" name="pack" value="landing"><span><b>Landing page</b><small>One page, contact form and WhatsApp button</small></span><em data-price="landing"></em></label>
+        <label><input type="radio" name="pack" value="business" checked><span><b>Business website</b><small>Up to six pages, WordPress or custom code, Google Maps and training</small></span><em data-price="business"></em></label>
+        <label><input type="radio" name="pack" value="store"><span><b>Online store</b><small>Products, cart, orders, admin panel, cash on delivery and online payment</small></span><em data-price="store"></em></label>
+      </fieldset>
+      <fieldset class="extras">
+        <legend>Extras</legend>
+        <div class="qty"><span id="pagesLabel">Extra pages <small data-price="page"></small></span>
+          <div role="group" aria-labelledby="pagesLabel"><button type="button" id="less" aria-label="One page less">−</button><output id="pages">0</output><button type="button" id="more" aria-label="One page more">+</button></div></div>
+        <label><input type="checkbox" value="urdu"><span>Urdu and English versions <small data-price="urdu"></small></span></label>
+        <label><input type="checkbox" value="booking"><span>Online booking <small data-price="booking"></small></span></label>
+      </fieldset>
+      <div class="total">
+        <span>Starting price</span>
+        <strong id="total" aria-live="polite"></strong>
+        <ul id="lines"></ul>
+        <button class="btn" type="submit">Ask for this quote</button>
+        <p>Domain and hosting are paid yearly and are not included.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="contact" id="contact">
+  <img src="images/client-laptop.jpg" alt="" width="1200" height="1276" loading="lazy">
+  <div class="wrap">
+    <div class="ask">
+      <h2>Ready to launch your site?</h2>
+      <p>Send a few details and your message opens in WhatsApp, ready to send.</p>
+      <form id="quote" novalidate>
+        <label for="qName">Your name</label>
+        <input id="qName" name="name" autocomplete="name" required>
+        <label for="qType">What do you need?</label>
+        <select id="qType" name="type">
+          <option>Business website</option><option>Landing page</option><option>Online store</option><option>Redesign</option><option>Something else</option>
+        </select>
+        <label for="qMsg">About your project</label>
+        <textarea id="qMsg" name="msg" rows="4" required></textarea>
+        <button class="btn" type="submit">Send on WhatsApp</button>
+        <p class="status" id="quoteStatus" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <p class="foot-big">Tameer means “to build” in Urdu. Let’s build yours.</p>
+      <nav aria-label="Services"><b>Services</b><a href="#services" data-service="0">Business websites</a><a href="#services" data-service="1">Landing pages</a><a href="#services" data-service="2">E-commerce</a><a href="#services" data-service="3">Redesigns</a></nav>
+      <nav aria-label="Footer"><b>Explore</b><a href="#skills">Skills</a><a href="#work">Work</a><a href="#process">Process</a><a href="#packages">Packages</a><a href="#contact">Contact</a></nav>
+    </div>
+    <div class="legal"><span>© <span id="year">2026</span> Tameer</span><span id="clock"></span><button type="button" id="signout">Sign out</button><a href="#top">Back to top</a></div>
+  </div>
+  <div class="giant" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#fff" d="M2 5h36v9H2z"/><path fill="#0F172A" d="M15.500 17h9v18h-9z"/><path fill="#fff" d="M27.500 26H38v9H27.500z"/></svg>Tameer</div>
+</footer>
+</div>
+
+<!-- ========== PEHLA FORM: email, phone, password ========== -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <form id="gateForm" novalidate>
+    <div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>Tameer</div>
+    <h2 id="gateTitle">Create your account to enter</h2>
+    <p>It takes a few seconds, and we will know how to reach you about your project.</p>
+    <label for="gEmail">Email</label>
+    <input id="gEmail" type="email" name="email" autocomplete="email" required aria-describedby="eEmail">
+    <p class="err" id="eEmail"></p>
+    <label for="gPhone">Phone number</label>
+    <input id="gPhone" type="tel" name="phone" autocomplete="tel" placeholder="03xx xxxxxxx" required aria-describedby="ePhone">
+    <p class="err" id="ePhone"></p>
+    <label for="gPass">Password</label>
+    <div class="pass">
+      <input id="gPass" type="password" name="password" autocomplete="new-password" required aria-describedby="ePass">
+      <button type="button" id="showPass" aria-pressed="false">Show</button>
+    </div>
+    <p class="err" id="ePass"></p>
+    <button class="btn" type="submit">Enter website</button>
+  </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
